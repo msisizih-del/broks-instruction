@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Запуск бота — Broks AI</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0a0a0f;color:#e8e8ef;font-family:'Outfit',sans-serif;line-height:1.7;min-height:100vh}
+.hero{padding:60px 20px 40px;text-align:center;position:relative;overflow:hidden}
+.logo{font-size:42px;font-weight:700;background:linear-gradient(135deg,#6c5ce7,#00cec9);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px}
+.subtitle{color:#8888a0;font-size:16px;font-weight:300;letter-spacing:1px}
+.container{max-width:720px;margin:0 auto;padding:0 20px 80px}
+.badges{text-align:center;margin:20px 0 10px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.badge{display:inline-flex;align-items:center;gap:6px;background:#6c5ce7;color:#fff;padding:6px 16px;border-radius:20px;font-size:13px;font-weight:500}
+.badge.free{background:#00b894}
+.toggle-wrap{display:flex;justify-content:center;gap:0;margin:20px 0 30px}
+.toggle-btn{padding:12px 32px;font-size:15px;font-weight:600;border:2px solid #6c5ce7;cursor:pointer;font-family:inherit;transition:all 0.3s}
+.toggle-btn.active{background:#6c5ce7;color:#fff}
+.toggle-btn.inactive{background:transparent;color:#6c5ce7}
+#btn-pc{border-radius:12px 0 0 12px}
+#btn-phone{border-radius:0 12px 12px 0}
+.step-card{background:#12121a;border:1px solid #1e1e2e;border-radius:16px;padding:28px;margin-bottom:20px;position:relative;transition:border-color 0.3s}
+.step-card:hover{border-color:#6c5ce7}
+.step-num{position:absolute;top:-14px;left:24px;background:#6c5ce7;color:#fff;font-size:13px;font-weight:600;padding:4px 14px;border-radius:20px;letter-spacing:1px}
+.step-title{font-size:20px;font-weight:600;margin:8px 0 12px;display:flex;align-items:center;gap:10px}
+.step-body{color:#8888a0;font-size:15px}
+.step-body a{color:#00cec9;text-decoration:none;border-bottom:1px solid rgba(0,206,201,0.3)}
+.step-body strong{color:#e8e8ef;font-weight:500}
+.step-body ul{list-style:none;padding:0;margin:12px 0 0}
+.step-body ul li{padding:6px 0 6px 24px;position:relative}
+.step-body ul li::before{content:'→';position:absolute;left:0;color:#6c5ce7}
+.code-block{background:#1a1a2e;border:1px solid #1e1e2e;border-radius:10px;padding:16px 20px;margin:14px 0;font-family:'JetBrains Mono',monospace;font-size:13px;color:#00cec9;overflow-x:auto;white-space:pre-wrap;cursor:pointer;position:relative}
+.code-block:hover{border-color:#6c5ce7}
+.divider{height:1px;background:linear-gradient(90deg,transparent,#1e1e2e,transparent);margin:32px 0}
+.section-title{text-align:center;font-size:14px;text-transform:uppercase;letter-spacing:3px;color:#8888a0;margin-bottom:24px}
+.warn-box{background:rgba(253,203,110,0.08);border:1px solid rgba(253,203,110,0.2);border-radius:12px;padding:16px 20px;margin:14px 0;font-size:14px;color:#fdcb6e}
+.success-box{background:rgba(0,184,148,0.08);border:1px solid rgba(0,184,148,0.2);border-radius:12px;padding:16px 20px;margin:14px 0;font-size:14px;color:#00b894}
+.accent-box{background:rgba(108,92,231,0.1);border:1px solid rgba(108,92,231,0.3);border-radius:12px;padding:16px 20px;margin:14px 0;font-size:14px;color:#e8e8ef}
+.step-img{width:100%;border-radius:10px;margin:14px 0;border:1px solid #1e1e2e}
+.help-card{background:#12121a;border:1px solid #6c5ce7;border-radius:16px;padding:28px;margin-bottom:20px;background:rgba(108,92,231,0.15)}
+.footer{text-align:center;padding:40px 20px;color:#8888a0;font-size:13px}
+.footer a{color:#6c5ce7;text-decoration:none}
+.hidden{display:none!important}
+@media(max-width:600px){.hero{padding:40px 16px 24px}.logo{font-size:32px}.step-card{padding:20px}.container{padding:0 16px 60px}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+<div class="logo">🤖 Запуск твоего бота</div>
+<div class="subtitle">Пошаговая инструкция от Broks AI</div>
+<div class="badges">
+<span class="badge free">✅ Бесплатно</span>
+<span class="badge">⏱ 5 минут</span>
+<span class="badge">🔧 Без опыта</span>
+</div>
+<div class="toggle-wrap">
+<div class="toggle-btn active" id="btn-pc">🖥 Компьютер</div>
+<div class="toggle-btn inactive" id="btn-phone">📱 Телефон</div>
+</div>
+</div>
+
+<div class="container">
+
+<!-- ШАГ 1 -->
+<div class="section-title">📦 Подготовка</div>
+
+<div class="step-card">
+<div class="step-num">ШАГ 1</div>
+<div class="step-title"><span>🌐</span> Регистрация на хостинге Beget</div>
+<div class="step-body">
+Тебе нужен сервер чтобы бот работал 24/7.
+<ul>
+<li>Зайди на <a href="https://beget.com" target="_blank">beget.com</a></li>
+<li>Нажми <strong>«Зарегистрироваться»</strong></li>
+<li>Заполни форму (бесплатно, без карты)</li>
+<li>Подтверди email</li>
+<li>Запомни <strong>логин</strong> и <strong>пароль</strong> — они понадобятся</li>
+</ul>
+<div class="success-box">💡 <strong>30 дней бесплатно!</strong> Beget даёт полный тестовый период. Этого хватит чтобы запустить бота, привлечь первых клиентов и начать зарабатывать. После теста — от 420₽/мес, но к тому моменту бот уже окупит себя.</div>
+<div class="accent-box">💰 <strong>Бот может зарабатывать за тебя!</strong><br>AI-боты берут на себя общение с клиентами, запись на услуги, ответы на вопросы — экономят часы работы каждый день. 30 дней — отличный шанс протестировать идею и увидеть первые результаты.</div>
+</div>
+</div>
+
+<!-- ШАГ 2 -->
+<div class="step-card">
+<div class="step-num">ШАГ 2</div>
+<div class="step-title"><span>🔑</span> Включи SSH доступ</div>
+<div class="step-body">
+SSH — это способ управлять сервером через команды. Нужен для запуска бота.
+<ul>
+<li>Зайди в панель управления Beget</li>
+<li>Нажми <strong>«Веб-хостинг»</strong> в левом меню</li>
+<li>Нажми на иконку <strong>«FTP»</strong></li>
+<li>Придумай логин и пароль</li>
+<li>Поставь галочку <strong>«Включить SSH»</strong></li>
+<li>Нажми <strong>«Добавить новый»</strong></li>
+<li>Запомни логин и пароль — они нужны для подключения!</li>
+</ul>
+<img class="step-img" src="https://i.ibb.co/277YS1bY/photo-5379874506421244335-y.jpg" alt="Панель Beget — SSH доступ">
+<img class="step-img" src="https://i.ibb.co/N6JTSLtR/photo-5379874506421244334-y.jpg" alt="FTP раздел — включение SSH">
+</div>
+</div>
+
+<!-- ШАГ 3 -->
+<div class="step-card">
+<div class="step-num">ШАГ 3</div>
+<div class="step-title"><span>📁</span> Загрузи файл бота</div>
+<div class="step-body">
+Файл <strong>bot.py</strong> который тебе отправил @NBroks_bot нужно загрузить на сервер.
+<ul>
+<li>Зайди в <strong>Файловый менеджер</strong> Beget</li>
+<li>Открой домашнюю папку</li>
+<li>Нажми <strong>«Загрузить файлы»</strong></li>
+<li>Нажми <strong>«Browse»</strong> и выбери файл bot.py</li>
+<li>Нажми <strong>«Загрузка»</strong></li>
+</ul>
+<img class="step-img" src="https://i.ibb.co/bY3CSQX/photo-5377775813601728649-y.jpg" alt="Файловый менеджер Beget">
+<img class="step-img" src="https://i.ibb.co/5hfjktJ7/photo-5377775813601728650-y.jpg" alt="Загрузить файлы">
+<img class="step-img" src="https://i.ibb.co/kVN4mfwH/photo-5377775813601728651-y.jpg" alt="Выбор файла bot.py">
+</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ШАГ 4 — ПК -->
+<div class="section-title">💻 Открой терминал</div>
+
+<div class="step-card mode-pc">
+<div class="step-num">ШАГ 4</div>
+<div class="step-title"><span>🖥</span> Как открыть терминал на ПК</div>
+<div class="step-body">
+Терминал — это программа куда ты будешь вводить команды.
+
+<br><br><strong>Windows:</strong>
+<ul>
+<li>Нажми <strong>Win + R</strong> на клавиатуре</li>
+<li>Напиши <strong>cmd</strong> и нажми Enter</li>
+<li>Откроется чёрное окно — это и есть терминал</li>
+</ul>
+
+<strong>Mac:</strong>
+<ul>
+<li>Нажми <strong>Cmd + Пробел</strong></li>
+<li>Напиши <strong>Terminal</strong> и нажми Enter</li>
+</ul>
+<img class="step-img" src="https://i.ibb.co/fYs2Y6fL/photo-5377775813601728669-y.jpg" alt="Открытие терминала на ПК">
+</div>
+</div>
+
+<!-- ШАГ 4 — ТЕЛЕФОН -->
+<div class="step-card mode-phone hidden">
+<div class="step-num">ШАГ 4</div>
+<div class="step-title"><span>📱</span> Как открыть терминал на телефоне</div>
+<div class="step-body">
+Тебе нужно скачать SSH-приложение — это терминал для телефона.
+
+<br><br><strong>Android:</strong>
+<ul>
+<li>Скачай <a href="https://play.google.com/store/apps/details?id=com.termux" target="_blank"><strong>Termux</strong></a> из Google Play (бесплатно)</li>
+<li>Открой его — вводи команды прямо туда</li>
+</ul>
+
+<strong>iPhone:</strong>
+<ul>
+<li>Скачай <a href="https://apps.apple.com/app/termius-terminal-ssh-client/id549039908" target="_blank"><strong>Termius</strong></a> из App Store (бесплатно)</li>
+<li>Открой → нажми <strong>+</strong> → <strong>New Host</strong></li>
+<li>Hostname: <strong>ЛОГИН.beget.tech</strong></li>
+<li>Username: <strong>ЛОГИН</strong></li>
+<li>Password: <strong>пароль от Beget</strong></li>
+<li>Нажми <strong>Save</strong> → нажми на подключение</li>
+</ul>
+<img class="step-img" src="https://i.ibb.co/fYs2Y6fL/photo-5377775813601728669-y.jpg" alt="Терминал">
+</div>
+</div>
+
+<!-- ШАГ 5 -->
+<div class="step-card">
+<div class="step-num">ШАГ 5</div>
+<div class="step-title"><span>🔗</span> Подключись к серверу</div>
+<div class="step-body">
+В терминале введи эту команду.<br>
+Замени слово <strong>ЛОГИН</strong> (в обоих местах) на свой логин от Beget:
+<div class="code-block">ssh ЛОГИН@ЛОГИН.beget.tech</div>
+
+Например если твой логин <strong>petrov</strong>, то подставляешь его в оба места:
+<div class="code-block" style="color:#8888a0;font-size:12px;border-style:dashed">ssh <span style="color:#6c5ce7">petrov</span>@<span style="color:#6c5ce7">petrov</span>.beget.tech</div>
+
+<div class="warn-box">⚠️ <strong>Где взять логин?</strong><br>Это логин от Beget — тот что ты указал при регистрации. Его можно увидеть в верхнем левом углу панели управления.</div>
+
+<div class="success-box">💡 <strong>Подсказка:</strong> Чтобы скопировать текст — выдели его и нажми <strong>Ctrl + C</strong>. Чтобы вставить в терминал — нажми <strong>Ctrl + V</strong> (или правой кнопкой мыши → Вставить).</div>
+
+Нажми Enter. Терминал спросит пароль — введи пароль от Beget и нажми Enter.
+
+<div class="warn-box">⚠️ Когда вводишь пароль — символы не отображаются. Это нормально! Просто набери пароль и нажми Enter.</div>
+<img class="step-img" src="https://i.ibb.co/1WBLsjj/photo-5377775813601728664-y.jpg" alt="Подключение по SSH">
+<img class="step-img" src="https://i.ibb.co/7x3Z7ddC/photo-5377775813601728665-y.jpg" alt="Успешное подключение">
+
+<div class="mode-phone hidden">
+<div class="warn-box">📱 <strong>Для iPhone (Termius):</strong> Если ты уже настроил подключение в шаге 4 — просто нажми на него. Команду вводить не нужно.</div>
+</div>
+</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ШАГ 6 -->
+<div class="section-title">🚀 Запуск бота</div>
+
+<div class="step-card">
+<div class="step-num">ШАГ 6</div>
+<div class="step-title"><span>⚡</span> Установи зависимости</div>
+<div class="step-body">
+Скопируй эту команду, вставь в терминал и нажми Enter:
+<div class="code-block">pip install aiogram aiohttp --user</div>
+Подожди пока установится (10-30 секунд).
+<img class="step-img" src="https://i.ibb.co/ynnF2tQ4/photo-5380027613415412818-y.jpg" alt="Установка зависимостей">
+</div>
+</div>
+
+<!-- ШАГ 7 -->
+<div class="step-card">
+<div class="step-num">ШАГ 7</div>
+<div class="step-title"><span>🎯</span> Запусти бота!</div>
+<div class="step-body">
+
+<div class="warn-box">⚠️ <strong>Важно!</strong> На Beget обычный запуск убивает бота через пару минут. Используй <strong>screen</strong> — он сохранит бота живым!</div>
+
+<div class="accent-box">📌 <strong>Вводи команды по одной!</strong><br>Скопируй первую команду → вставь в терминал → нажми <strong>Enter</strong> → подожди пока выполнится.<br>Потом копируй следующую команду и снова <strong>Enter</strong>. И так по очереди, одну за другой!</div>
+
+<br><strong>1. Создай screen-сессию:</strong>
+<div class="code-block">screen -S mybot</div>
+
+<strong>2. Запусти бота:</strong>
+<div class="code-block">python3 bot.py</div>
+
+<strong>3. Отсоединись от screen (бот продолжит работать):</strong>
+<div class="code-block" style="cursor:default">Нажми: Ctrl + A, затем D</div>
+
+<div class="success-box">✅ Готово! Бот запущен и работает 24/7!<br>Открой его в Telegram и напиши /start</div>
+
+<div class="mode-phone hidden">
+<div class="warn-box">📱 <strong>Как нажать Ctrl на телефоне?</strong><br>• <strong>Termux (Android):</strong> проведи пальцем от левого края экрана → появится панель, нажми Ctrl<br>• <strong>Termius (iPhone):</strong> нажми иконку ⌘ внизу клавиатуры → выбери Ctrl</div>
+</div>
+</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- Если бот упал -->
+<div class="section-title">🔄 Если бот упал</div>
+
+<div class="step-card">
+<div class="step-title"><span>🔧</span> Как перезапустить бота</div>
+<div class="step-body">
+Если бот перестал работать — подключись к серверу и выполни:
+
+<br><strong>1. Подключись к серверу (замени ЛОГИН на свой):</strong>
+<div class="code-block">ssh ЛОГИН@ЛОГИН.beget.tech</div>
+
+<strong>2. Проверь работает ли screen:</strong>
+<div class="code-block">screen -r mybot</div>
+
+<strong>Если видишь ошибку "No screen session found" — создай новый:</strong>
+<div class="code-block">screen -S mybot</div>
+
+<strong>3. Запусти бота снова:</strong>
+<div class="code-block">python3 bot.py</div>
+
+<strong>4. Отсоединись:</strong>
+<div class="code-block" style="cursor:default">Ctrl + A, затем D</div>
+</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- Помощь -->
+<div class="help-card">
+<div class="step-title"><span>💬</span> Не получается? Мы поможем!</div>
+<div class="step-body">
+Скопируй текст ошибки и отправь боту <a href="https://t.me/NBroks_bot" target="_blank">@NBroks_bot</a> — AI проанализирует и поможет исправить!
+<br><br>
+Хочешь доработать бота? Просто опиши что нужно изменить — Claude сгенерирует обновлённый код.
+</div>
+</div>
+
+</div>
+
+<div class="footer">
+Создано с помощью <a href="https://t.me/NBroks_bot">Broks AI</a><br>
+<span style="font-size:11px;margin-top:8px;display:block">@NBroks_bot • 2026</span>
+</div>
+
+<script>
+(function() {
+  var btnPc = document.getElementById('btn-pc');
+  var btnPhone = document.getElementById('btn-phone');
+
+  function show(mode) {
+    var pc = document.querySelectorAll('.mode-pc');
+    var phone = document.querySelectorAll('.mode-phone');
+    var i;
+    for (i = 0; i < pc.length; i++) {
+      if (mode === 'pc') { pc[i].classList.remove('hidden'); }
+      else { pc[i].classList.add('hidden'); }
+    }
+    for (i = 0; i < phone.length; i++) {
+      if (mode === 'phone') { phone[i].classList.remove('hidden'); }
+      else { phone[i].classList.add('hidden'); }
+    }
+    btnPc.className = 'toggle-btn ' + (mode === 'pc' ? 'active' : 'inactive');
+    btnPhone.className = 'toggle-btn ' + (mode === 'phone' ? 'active' : 'inactive');
+  }
+
+  btnPc.addEventListener('click', function() { show('pc'); });
+  btnPhone.addEventListener('click', function() { show('phone'); });
+
+  var blocks = document.querySelectorAll('.code-block');
+  for (var j = 0; j < blocks.length; j++) {
+    blocks[j].addEventListener('click', function() {
+      var txt = this.textContent.trim();
+      if (txt.indexOf('Ctrl') !== -1 || txt.indexOf('Нажми') !== -1) return;
+      var el = this;
+      navigator.clipboard.writeText(txt).then(function() {
+        el.style.borderColor = '#00b894';
+        setTimeout(function() { el.style.borderColor = ''; }, 2000);
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>
